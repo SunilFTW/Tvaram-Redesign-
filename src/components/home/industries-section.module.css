@@ -1,0 +1,29 @@
+.section {
+  background: var(--canvas);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.intro {
+  min-width: 0;
+}
+
+.listWrap {
+  min-width: 0;
+}
+
+@media (min-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .intro {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+}

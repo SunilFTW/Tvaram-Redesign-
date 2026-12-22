@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local QA screenshots and diagnostic output (gitignored).
+    "qa-artifacts/**",
   ]),
 ]);
 

@@ -1,0 +1,240 @@
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  background: var(--canvas);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 2rem;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 36ch;
+}
+
+.brand {
+  display: inline-flex;
+  border-radius: var(--radius-xs);
+  color: var(--ink);
+}
+
+.statement {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.colTitle {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.link {
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.link:active {
+  transform: translateX(3px) scale(0.97);
+}
+
+.email {
+  font-weight: 500;
+}
+
+.address {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 0.1rem;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.mapLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.mapLink:active {
+  transform: translateY(1px);
+}
+
+.cin {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.wordmarkRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+  padding-top: 1.5rem;
+  overflow: hidden;
+}
+
+.wordmark {
+  font-size: clamp(4.75rem, 15.5vw, 13rem);
+  font-weight: 600;
+  line-height: 0.78;
+  letter-spacing: -0.07em;
+  color: var(--ink);
+  opacity: 0.07;
+  user-select: none;
+}
+
+.wordmarkCaption {
+  display: none;
+  padding-bottom: 0.7rem;
+  white-space: nowrap;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 1.25rem 0 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.legal {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.legal:hover {
+  color: var(--ink);
+}
+
+.conceptNote {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 70ch;
+}
+
+.conceptLink {
+  color: var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.conceptLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.sep {
+  margin: 0 0.35rem;
+  color: var(--border-strong);
+}
+
+.privacyLink {
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.privacyLink:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 980px) {
+  .top {
+    grid-template-columns: 1.35fr 0.9fr 0.85fr 1.1fr;
+    gap: 2rem 3rem;
+  }
+
+  .brandCol {
+    grid-column: auto;
+  }
+
+  .wordmarkCaption {
+    display: inline-flex;
+  }
+
+  .bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .conceptNote {
+    text-align: center;
+    flex: 1;
+  }
+}

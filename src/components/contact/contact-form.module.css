@@ -1,0 +1,450 @@
+.wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.formCard,
+.prepared {
+  position: relative;
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.formCard::before,
+.prepared::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: clamp(1.35rem, 3.2vw, 2.5rem);
+  width: 44px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.formCard[hidden] {
+  display: none;
+}
+
+/* ---------- headings & step labels ---------- */
+
+.formHead {
+  margin-bottom: 1.5rem;
+}
+
+.stepLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--accent);
+}
+
+.stepNum::after {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.formTitle {
+  margin-top: 0.85rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.formIntro {
+  max-width: 54ch;
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.requiredMark {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- error summary ---------- */
+
+.errorSummary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(180, 35, 24, 0.28);
+  border-radius: var(--radius-md);
+  background: var(--data-bad-bg);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.errorMark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.08rem;
+  border-radius: 50%;
+  background: var(--data-bad);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ---------- fields ---------- */
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.optional {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.input:hover {
+  border-color: var(--text-secondary);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.inputInvalid {
+  border-color: var(--data-bad);
+  background: var(--data-bad-bg);
+}
+
+.inputInvalid:hover,
+.inputInvalid:focus-visible {
+  border-color: var(--data-bad);
+}
+
+.selectWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.select {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+.help {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.fieldError {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.79rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--data-bad);
+  text-wrap: pretty;
+}
+
+.fieldError::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.48rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.honeypot {
+  position: absolute;
+  top: auto;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- actions ---------- */
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.formNote {
+  flex: 1 1 240px;
+  max-width: 44ch;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ---------- prepared state ---------- */
+
+.prepared {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.preparedTitle {
+  max-width: 24ch;
+  margin-top: 0.85rem;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.preparedTitle:focus,
+.preparedTitle:focus-visible {
+  outline: none;
+}
+
+.preparedText {
+  max-width: 62ch;
+  margin-top: 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.preparedText strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.preparedActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.copyStatus {
+  min-height: 1.1rem;
+  margin-top: -0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.envelope {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+
+.envelopeMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.envelopeRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.68rem clamp(0.9rem, 2vw, 1.2rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.envelopeRow dt {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.9;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.envelopeRow dd {
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.envelopeBody {
+  padding: 0.85rem clamp(0.9rem, 2vw, 1.2rem) 1.05rem;
+}
+
+.envelopeLabel {
+  margin-bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.envelopeText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.68;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.preparedNote {
+  max-width: 62ch;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.editLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.editLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.editArrow {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.editLink:hover .editArrow {
+  transform: translateX(-2px);
+}
+
+@media (min-width: 620px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

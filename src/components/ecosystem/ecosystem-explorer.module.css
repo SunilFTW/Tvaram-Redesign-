@@ -1,0 +1,74 @@
+.section {
+  position: relative;
+  background: var(--canvas);
+}
+
+.mapWrap {
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+.footnote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem 2rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.footnote p {
+  max-width: 78ch;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.footnoteLabel {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.footnoteLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  padding-bottom: 0.18rem;
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.footnoteLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.footnoteLink svg {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.footnoteLink:hover svg {
+  transform: translateX(2px);
+}
+
+@media (min-width: 760px) {
+  .footnote {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: center;
+  }
+}

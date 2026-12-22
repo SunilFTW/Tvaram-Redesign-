@@ -1,0 +1,351 @@
+.titleMuted {
+  color: var(--text-secondary);
+}
+
+/* ---------- header aside: short version ---------- */
+
+.summaryCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.3rem 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.summaryCard::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 1.35rem;
+  width: 36px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.summaryEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.summaryList {
+  display: flex;
+  flex-direction: column;
+}
+
+.summaryList li {
+  position: relative;
+  padding: 0.6rem 0 0.6rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.summaryList li::before {
+  content: "";
+  position: absolute;
+  top: 1.02rem;
+  left: 0;
+  width: 7px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.summaryNote {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ---------- document layout ---------- */
+
+.doc {
+  background: var(--canvas);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.toc {
+  min-width: 0;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.tocTitle {
+  margin-bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.tocList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+}
+
+.tocLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 34px;
+  padding: 0.4rem 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.tocLink:hover {
+  color: var(--accent);
+}
+
+.tocNum {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.body {
+  min-width: 0;
+  max-width: 760px;
+}
+
+.section {
+  padding-block: clamp(1.9rem, 3.6vw, 2.75rem);
+  border-top: 1px solid var(--border);
+}
+
+.section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.sectionLabel span {
+  color: var(--accent);
+}
+
+.h2 {
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 2.7vw, 2.15rem);
+  letter-spacing: -0.03em;
+}
+
+.p {
+  max-width: 68ch;
+  margin-top: 1.05rem;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.p strong,
+.flow strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.inlineLink {
+  color: var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.inlineLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.code {
+  padding: 0.08em 0.36em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- what it does not do ---------- */
+
+.notList {
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.notRow {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.notLabel {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.notValue {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ---------- contact flow ---------- */
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.4rem;
+  counter-reset: flow;
+}
+
+.flow li {
+  position: relative;
+  padding: 0.95rem 0 0.95rem 2.4rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+  counter-increment: flow;
+}
+
+.flow li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.flow li::before {
+  content: counter(flow, decimal-leading-zero);
+  position: absolute;
+  top: 1.06rem;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  max-width: 68ch;
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.78rem;
+  left: 0;
+  width: 9px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.smallNote {
+  margin-top: 1.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 560px) {
+  .notRow {
+    grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+    padding: 1.25rem 1.3rem;
+  }
+
+  .tocList {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tocLink {
+    width: 100%;
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .tocList li:first-child .tocLink {
+    border-top: 0;
+  }
+}

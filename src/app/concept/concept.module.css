@@ -1,0 +1,791 @@
+.titleMuted {
+  color: var(--text-secondary);
+}
+
+/* ---------- aside: project sheet ---------- */
+
+.glance {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.3rem 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.glance::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 1.35rem;
+  width: 36px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.glanceEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.glanceList {
+  display: flex;
+  flex-direction: column;
+}
+
+.glanceRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.56rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.glanceRow dt {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.glanceRow dd {
+  min-width: 0;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: right;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.glanceNote {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ---------- 01 context ---------- */
+
+.context {
+  background: var(--canvas);
+}
+
+.contextGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.briefList {
+  border-top: 1px solid var(--border);
+}
+
+.briefItem {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: clamp(1.15rem, 2vw, 1.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.briefIndex {
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.briefBody {
+  min-width: 0;
+}
+
+.briefTitle {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.briefText {
+  max-width: 56ch;
+  margin-top: 0.45rem;
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.rules {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.35rem, 2.4vw, 1.8rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.rules::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: clamp(1.35rem, 2.4vw, 1.8rem);
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.rulesEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.rulesTitle {
+  max-width: 20ch;
+  margin-top: 0.6rem;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.rulesList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.15rem;
+}
+
+.rulesList li {
+  position: relative;
+  padding: 0.72rem 0 0.72rem 1.05rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.rulesList li::before {
+  content: "";
+  position: absolute;
+  top: 1.28rem;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ---------- 02 audit ---------- */
+
+.audit {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.auditWrap {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.auditTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.auditTable thead th {
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  vertical-align: bottom;
+}
+
+.auditTable tbody th,
+.auditTable tbody td {
+  padding: 1.05rem 1.05rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.64;
+  overflow-wrap: anywhere;
+}
+
+.auditTable tbody tr:first-child th,
+.auditTable tbody tr:first-child td {
+  border-top: 0;
+}
+
+.auditArea {
+  width: 12%;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.auditObserved {
+  width: 26%;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.auditWhy {
+  width: 24%;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.auditResponse {
+  width: 38%;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.auditNote {
+  max-width: 76ch;
+  margin-top: 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ---------- 03 before & after ---------- */
+
+.compareSection {
+  background: var(--canvas);
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.shotHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.shotLabel {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.shotTag {
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--canvas);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.shotTagConcept {
+  border-color: rgba(81, 70, 229, 0.28);
+  background: rgba(81, 70, 229, 0.06);
+  color: var(--accent);
+}
+
+.shotFrame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+}
+
+.shotImage {
+  object-fit: cover;
+  object-position: top left;
+}
+
+.shotFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.95rem 1.15rem 1.1rem;
+}
+
+.shotCaption {
+  max-width: 58ch;
+  font-size: 0.83rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.shotLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.shotLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.compareNote {
+  max-width: 76ch;
+  margin-top: 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ---------- 04 direction ---------- */
+
+.direction {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tokenGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+  gap: 0.7rem;
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.token {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+
+.tokenChip {
+  display: block;
+  height: 56px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tokenMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.6rem 0.72rem 0.68rem;
+}
+
+.tokenName {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.tokenHex {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.directionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+
+.directionCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 196px;
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.directionIndex {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.directionTitle {
+  max-width: 18ch;
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.directionText {
+  max-width: 44ch;
+  margin-top: 0.55rem;
+  font-size: 0.86rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.directionFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.5rem, 2.8vw, 2rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.directionNote {
+  max-width: 58ch;
+  font-size: 0.84rem;
+  line-height: 1.64;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ---------- 05 scope ---------- */
+
+.scope {
+  background: var(--canvas);
+}
+
+.scopeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.scopeCard {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.scopeCard::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: clamp(1.4rem, 2.6vw, 2rem);
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.scopeCardOut {
+  background: var(--canvas);
+}
+
+.scopeCardOut::before {
+  background: var(--ink);
+}
+
+.scopeEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.scopeTitle {
+  max-width: 22ch;
+  margin-top: 0.55rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.scopeList {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.scopeInItem {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.scopeInMark {
+  position: absolute;
+  top: 1.28rem;
+  left: 0;
+  width: 10px;
+  height: 6px;
+  border-bottom: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.scopeOutList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.scopeOutItem {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.64;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.scopeOutItem strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.credits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.creditItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.creditLabel {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.creditValue {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* ---------- audit table: stacked cards on narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .auditWrap {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .auditTable,
+  .auditTable tbody,
+  .auditTable tr,
+  .auditTable th,
+  .auditTable td {
+    display: block;
+    width: auto;
+  }
+
+  .auditTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .auditTable tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.2rem 1.15rem 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .auditTable tbody tr + tr {
+    margin-top: 0.75rem;
+  }
+
+  .auditTable tbody th,
+  .auditTable tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .auditArea {
+    padding-bottom: 0.6rem !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-size: 0.64rem;
+  }
+
+  .auditObserved,
+  .auditWhy,
+  .auditResponse {
+    width: auto;
+  }
+
+  .auditObserved::before,
+  .auditWhy::before,
+  .auditResponse::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.22rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+}
+
+/* ---------- wider layouts ---------- */
+
+@media (min-width: 880px) {
+  .contextGrid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  }
+
+  .compareGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .scopeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .credits {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .creditItem {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+
+  .creditLabel {
+    flex: none;
+    width: 170px;
+  }
+}

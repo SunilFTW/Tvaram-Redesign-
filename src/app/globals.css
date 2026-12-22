@@ -1,40 +1,125 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #111827;
+  --ink-soft: #1f2937;
+  --text-secondary: #687080;
+  --accent: #5146e5;
+  --accent-hover: #4338ca;
+  --tech: #17243a;
+  --tech-2: #1e2e48;
+  --tech-3: #24365a;
+  --border: #e8e9ef;
+  --border-strong: #d7d9e2;
+  --muted: #f0f1f3;
+  --on-dark: #f5f6f8;
+  --on-dark-muted: #aab3c2;
+  --accent-on-dark: #a9a4ff;
+  --focus: #5146e5;
+  --focus-dark: #c7c3ff;
+
+  /* Reserved for statuses inside illustrative product interface samples. */
+  --data-ok: #0f766e;
+  --data-ok-bg: #e8f4f1;
+  --data-warn: #94570c;
+  --data-warn-bg: #fbf2e3;
+  --data-bad: #b42318;
+  --data-bad-bg: #fcebe9;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --max-width: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 72px;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04),
+    0 1px 1px rgba(17, 24, 39, 0.03);
+  --shadow-md: 0 18px 48px rgba(17, 24, 39, 0.08),
+    0 2px 8px rgba(17, 24, 39, 0.04);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 560ms;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  height: 100%;
+  /* No global smooth scrolling: it overrides Next.js App Router's scroll
+     reset on navigation. Lenis smooths wheel scrolling; in-page hash jumps
+     (both Lenis-driven and native) respect scroll-padding-top. */
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
 
-html,
+/* Minimal Lenis support styles (mirrors lenis/dist/lenis.css).
+   `overflow: clip` on `.lenis-stopped` is intentionally omitted: the mobile
+   menu locks scrolling through `body { overflow: hidden }`, and keeping the
+   root scroll position untouched avoids any jump when the menu closes. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 body {
-  max-width: 100vw;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+ul,
+ol {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 a {
@@ -42,8 +127,187 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+:where(.container) {
+  width: min(calc(100% - (var(--gutter) * 2)), var(--max-width));
+  margin-inline: auto;
+}
+
+:where(.section) {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+:where(.sectionTight) {
+  padding-block: clamp(3.25rem, 6vw, 5rem);
+}
+
+:where(.sectionRule) {
+  border-top: 1px solid var(--border);
+}
+
+:where(.eyebrow) {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+:where(.eyebrowStrong) {
+  color: var(--ink);
+}
+
+:where(.display) {
+  font-size: clamp(3.15rem, 7vw, 6.25rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+:where(.h2) {
+  font-size: clamp(2.05rem, 3.9vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+:where(.h3) {
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+:where(.lead) {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+:where(.body) {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+:where(.mono) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.accent) {
+  color: var(--accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--accent-on-dark);
+}
+
+main:focus {
+  outline: none;
+}
+
+[data-reveal] {
+  transition: opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  :where(.display) {
+    font-size: clamp(2.85rem, 12.5vw, 4rem);
+  }
+
+  :where(.h2) {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
